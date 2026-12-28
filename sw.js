@@ -5,7 +5,7 @@
 // ou sem internet cai para o cache. Erro (404/500) nunca é gravado.
 // Offline, só navegação recebe o index.html — imagem faltando
 // recebe erro honesto, não uma página disfarçada.
-const CACHE = "ipueira-fm-v31";
+const CACHE = "ipueira-fm-v61";
 const CACHE_PREFIX = "ipueira-fm-";
 const APP_SHELL = [
   ".",

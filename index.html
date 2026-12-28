@@ -22,7 +22,7 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="628">
   <meta name="twitter:card" content="summary_large_image">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; media-src https: http:; connect-src 'self' https:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; media-src https: http:; frame-src 'self' http: https:; connect-src 'self' https:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; base-uri 'self'">
   <link rel="stylesheet" href="style.css">
   <noscript><style>.play,.actions,.volume-row,.sleep-row{display:none!important}</style></noscript>
 </head>
@@ -58,6 +58,10 @@
     </div>
 
 
+    <iframe class="mrs" id="mrsPlayer" title="Player ao vivo" allow="autoplay"></iframe>
+    <p class="mrs-link"><a id="mrsAbrir" rel="noopener">Não apareceu? Abrir a página da rádio</a></p>
+
+    <div hidden>
     <button class="play" id="playBtn" type="button" aria-label="Ouvir a rádio">
       <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
@@ -86,6 +90,8 @@
     </div>
     </div>
 
+
+    </div>
 
     <div class="actions">
       <button class="btn primary" id="installBtn" type="button">📲 Instalar o app</button>

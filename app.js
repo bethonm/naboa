@@ -1210,7 +1210,7 @@ const initialProblem = streamProblem();
 if (initialProblem) {
   setUi("error");
   setStatus(initialProblem, true);
-} else if (cfg.autoplay === true) {
+} else if (cfg.autoplay === true && !document.getElementById("mrsPlayer")) {
   // Autoplay ligado no config/editor: tenta tocar ao abrir. Se o
   // navegador bloquear o som sem toque, o status pede o toque e o
   // primeiro toque em qualquer lugar da página inicia.
@@ -1251,3 +1251,13 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   });
 }
 
+
+// Player embutido: a própria página da rádio (campo "Site oficial").
+const mrsFrame = document.getElementById("mrsPlayer");
+if (mrsFrame) {
+  const pagina = validSiteUrl(cfg.site);
+  const bloqueia = location.protocol === "https:" && /^http:/i.test(pagina);
+  if (pagina) document.getElementById("mrsAbrir").href = pagina;
+  if (pagina && !bloqueia) mrsFrame.src = pagina;
+  else mrsFrame.srcdoc = "<p style='color:#fff;font:14px sans-serif;text-align:center'>O player não pode ser embutido neste endereço. Use o link abaixo.</p>";
+}
