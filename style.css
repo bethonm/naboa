@@ -1,0 +1,582 @@
+* { box-sizing: border-box; }
+
+/* Sem isto, alguns navegadores mostram play e pause juntos no botão. */
+[hidden] { display: none !important; }
+
+:root {
+  --bg1: #071633;
+  --bg2: #0b2a6b;
+  --gold: #ffd400;
+  --gold2: #d99a26;
+  --text: #ffffff;
+  --muted: #c9cdea;
+  --fs-hora: 30px;
+  --fs-data-temp: 14px;
+  --fs-titulo-slide: 20px;
+  --fs-texto-slide: 15px;
+  --fs-musica: 16px;
+  --fs-status: 14px;
+  --fs-botoes: 13px;
+  --logo-max: 14dvh;
+  --card: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.16);
+}
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 18px 14px calc(18px + env(safe-area-inset-bottom));
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(900px 500px at 50% -10%, rgba(242, 193, 78, 0.28), transparent 60%),
+    linear-gradient(160deg, var(--bg2), var(--bg1) 70%);
+}
+
+.card {
+  width: min(430px, 100%);
+  text-align: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 26px 22px 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+}
+
+.logo-box {
+  margin: 20px auto 14px;
+  padding: 14px;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.35);
+}
+.logo-link { display: block; border-radius: 16px; }
+.logo-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.info-bar {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px 8px;
+}
+.info-bar .info-sep::before { content: "•"; margin-right: 8px; color: var(--gold); }
+#infoClock { font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+.logo {
+  display: block;
+  width: 100%;
+  max-height: var(--logo-max);
+  object-fit: contain;
+}
+
+.now-playing {
+  margin: 18px auto 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.now-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.now-playing strong { display: block; margin-top: 5px; font-size: 1.05rem; overflow-wrap: anywhere; }
+
+.play {
+  width: 96px; height: 96px;
+  margin: 14px auto 6px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  color: #231a02;
+  background: linear-gradient(145deg, var(--gold), var(--gold2));
+  box-shadow: 0 14px 34px rgba(217, 154, 38, 0.45);
+  transition: transform 0.15s ease;
+}
+.play:hover { transform: scale(1.04); }
+.play:active { transform: scale(0.97); }
+.play:focus-visible, .btn:focus-visible, input:focus-visible,
+.icon-btn:focus-visible, select:focus-visible, .social a:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+.play svg { width: 46px; height: 46px; fill: currentColor; }
+
+.spinner {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: 5px solid rgba(35, 26, 2, 0.25);
+  border-top-color: #231a02;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.status { min-height: 1.5em; margin: 8px 0 0; color: var(--muted); }
+.status.error { color: #fecaca; font-weight: 650; }
+
+.volume-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 4px 4px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.volume-row input { flex: 1; accent-color: var(--gold); min-height: 32px; }
+
+.icon-btn {
+  flex: 0 0 auto;
+  width: 48px; height: 48px;
+  display: grid; place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text);
+  cursor: pointer;
+}
+.icon-btn svg { width: 26px; height: 26px; fill: currentColor; }
+.icon-btn[aria-pressed="true"] { color: #fecaca; border-color: rgba(248, 113, 113, 0.7); }
+
+.sleep-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.sleep-row select {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #141b3d;
+  color: var(--text);
+  font: inherit;
+  padding: 8px 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text);
+  text-decoration: none;
+  font: inherit;
+  font-weight: 700;
+  padding: 12px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.btn.primary {
+  background: linear-gradient(145deg, var(--gold), var(--gold2));
+  color: #231a02;
+  border-color: transparent;
+}
+.btn.whats-share {
+  background: #25d366;
+  color: #062b16;
+  border-color: transparent;
+}
+.btn:disabled { opacity: 0.65; cursor: default; }
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 20px;
+}
+.social:empty { display: none; }
+.social a {
+  width: 52px; height: 52px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: transform 0.15s ease;
+}
+.social a:hover { transform: translateY(-2px); }
+.social svg { width: 27px; height: 27px; fill: currentColor; }
+.social .whatsapp { background: #25d366; }
+.social .site { background: #2563eb; }
+.social .instagram { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
+.social .facebook { background: #1877f2; }
+.social .youtube { background: #ff0000; }
+.social .tiktok { background: #000000; border: 1px solid rgba(255,255,255,0.35); }
+
+.install-help {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.slides { margin-top: 20px; text-align: left; }
+.slides-viewport {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: #101736;
+  aspect-ratio: 1200 / 628;
+}
+.slides-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.55s ease;
+}
+.slide {
+  position: relative;
+  flex: 0 0 100%;
+  height: 100%;
+  display: block;
+  color: #ffffff;
+  text-decoration: none;
+  background: linear-gradient(145deg, #27306b, #101736);
+}
+.slide img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.slide-caption {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 34px 58px 16px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.78));
+}
+.slide-caption strong { display: block; font-size: var(--fs-titulo-slide); line-height: 1.2; }
+.slide-caption span { display: block; margin-top: 4px; color: #e5e7eb; font-size: var(--fs-texto-slide); }
+.slide-text-only {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 24px 58px;
+}
+.slide-text-only strong { font-size: calc(var(--fs-titulo-slide) * 1.35); line-height: 1.15; color: var(--gold); }
+.slide-text-only span { margin-top: 10px; color: var(--muted); font-size: var(--fs-texto-slide); }
+.slide-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px; height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55);
+  color: #ffffff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.slide-nav.prev { left: 10px; }
+.slide-nav.next { right: 10px; }
+.slide-nav:focus-visible, .slides-pause:focus-visible, .slides-dots button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+.slides-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.slides-dots { display: flex; gap: 2px; }
+.slides-dots button {
+  width: 30px; height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 6px, transparent 7px);
+  cursor: pointer;
+}
+.slides-dots button.active {
+  background: radial-gradient(circle, var(--gold) 6px, transparent 7px);
+}
+.slides-pause {
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+  .play, .slides-track { transition: none; }
+}
+
+/* Tela limpa e compacta: tudo visível no celular, sem rolar.
+   A logo já traz nome, frequência e slogan. */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+body { padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); }
+.card {
+  width: min(430px, 100%);
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  padding: 12px 14px;
+  border-radius: 24px;
+}
+.logo-box { margin: 0 auto; padding: 8px; border-radius: 20px; }
+.logo { max-height: var(--logo-max); }
+.slides { margin-top: 10px; }
+.slides-viewport { height: 17dvh; min-height: 104px; aspect-ratio: auto; border-radius: 16px; }
+.slides-bar { margin-top: 4px; }
+.slides-dots button { width: 26px; height: 26px; }
+.slides-pause { min-height: 32px; padding: 4px 10px; font-size: var(--fs-botoes); }
+.slide-nav { width: 40px; height: 40px; }
+.now-playing { margin-top: 8px; padding: 8px 12px; border-radius: 14px; }
+.now-label { font-size: calc(var(--fs-musica) * 0.68); }
+.now-playing strong { margin-top: 2px; font-size: var(--fs-musica); }
+.play { width: 70px; height: 70px; margin: 8px auto 2px; }
+.play svg { width: 38px; height: 38px; }
+.spinner { width: 34px; height: 34px; }
+.status { margin-top: 4px; font-size: var(--fs-status); }
+.volume-row { margin: 8px 2px 0; gap: 10px; }
+.icon-btn { width: 44px; height: 44px; }
+.sleep-row { margin-top: 6px; }
+.sleep-row select { min-height: 40px; padding: 6px 10px; }
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.actions .btn {
+  display: grid;
+  place-items: center;
+  min-height: 46px;
+  padding: 8px 6px;
+  border-radius: 16px;
+  font-size: var(--fs-botoes);
+  line-height: 1.2;
+  text-align: center;
+}
+#whatsBtn { grid-column: 1 / -1; min-height: 42px; }
+.social { margin-top: 10px; gap: 10px; }
+.social a { width: 46px; height: 46px; }
+.social svg { width: 24px; height: 24px; }
+.install-help { margin-top: 10px; padding: 10px 12px; }
+
+.controls-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.controls-row .volume-row { flex: 1; margin: 0; }
+.controls-row .sleep-row { margin: 0; }
+.controls-row .sleep-row select { max-width: 132px; }
+@media (max-height: 700px) {
+  .card { padding: 10px 12px; }
+  .logo { max-height: var(--logo-max); }
+  .logo-box { padding: 6px; }
+  .info-bar { margin-top: 4px; }
+  .slides { margin-top: 8px; }
+  .slides-viewport { height: 12dvh; min-height: 78px; }
+  .slides-dots button { width: 22px; height: 22px; }
+  .slides-pause { min-height: 28px; }
+  .now-playing { margin-top: 6px; padding: 5px 10px; }
+  .play { width: 58px; height: 58px; margin-top: 6px; }
+  .play svg { width: 32px; height: 32px; }
+  .status { font-size: var(--fs-status); }
+  .controls-row { margin-top: 6px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .sleep-row select { min-height: 36px; }
+  .actions { margin-top: 8px; }
+  .actions .btn { min-height: 38px; font-size: var(--fs-botoes); }
+  #whatsBtn { min-height: 36px; }
+  .social { margin-top: 8px; }
+  .social a { width: 40px; height: 40px; }
+}
+
+/* Acessibilidade: alvo de toque maior e foco visível nos slides */
+.slides-dots button { min-width: 32px; min-height: 32px; }
+.slides-pause { min-height: 36px; }
+.slide:focus-visible, .slide-nav:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* ---------- Cores do editor/config + faixa empilhada estável ---------- */
+body {
+  background:
+    radial-gradient(900px 500px at 50% -10%, color-mix(in srgb, var(--gold) 28%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--bg2), var(--bg1) 70%);
+}
+.play { box-shadow: 0 14px 34px color-mix(in srgb, var(--gold2) 45%, transparent); }
+.sleep-row select { background: var(--bg1); }
+.slides-viewport { background: color-mix(in srgb, var(--bg1) 72%, #000000); }
+.slide { background: linear-gradient(145deg, var(--bg2), var(--bg1)); }
+
+
+/* Faixa hora/data/temperatura sem dançar ao passar os segundos:
+   números sempre da mesma largura, relógio com largura fixa e
+   cada parte sem quebrar por dentro. */
+.info-bar {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  row-gap: 1px;
+}
+.info-bar > span { white-space: nowrap; }
+#infoClock {
+  flex: 0 0 100%;
+  text-align: center;
+  font-size: var(--fs-hora);
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+}
+#infoDate, #infoTemp {
+  flex: 0 0 auto;
+  font-size: var(--fs-data-temp);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.sleep-row select { font-size: var(--fs-botoes); }
+
+/* ---------- Correções v2.21/v1.12: imagens completas ---------- */
+/* Logo: caixa abraça a arte (sem branco sobrando dos lados) e a
+   arte fica maior. Slide: caixa 1200/628 de verdade — a arte
+   ideal aparece INTEIRA, sem corte; foto fora da proporção é
+   mostrada inteira com fundo desfocado atrás (contain), nunca
+   cortada. Legenda compacta em faixa, sem cobrir a arte. */
+.logo-box { width: fit-content; max-width: 100%; margin-inline: auto; padding: 6px; }
+.logo { width: auto; max-width: min(78vw, 340px); max-height: var(--logo-max); }
+.slides-viewport { height: auto; min-height: 0; aspect-ratio: 1200 / 628; }
+.slide img { object-fit: contain; background: color-mix(in srgb, var(--bg1) 82%, #000); }
+.slide-caption { padding: 18px 52px 8px; max-height: 46%; overflow: hidden; }
+.slide-caption strong { font-size: min(var(--fs-titulo-slide), 17px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slide-caption span { font-size: min(var(--fs-texto-slide), 13px); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.slide-nav { width: 36px; height: 36px; font-size: 1.4rem; }
+.slides-bar { margin-top: 2px; }
+.slides-dots { flex: 1; overflow-x: auto; scrollbar-width: none; }
+.slides-dots::-webkit-scrollbar { display: none; }
+.slides-dots button { min-width: 24px; min-height: 28px; width: 24px; height: 28px; flex: 0 0 auto; }
+.slides-pause { min-height: 30px; flex: 0 0 auto; }
+/* Aviso grande do autoplay bloqueado: pílula fixa no rodapé,
+   NÃO bloqueante. O contêiner ignora o toque (pointer-events:
+   none) e só os botões recebem; compartilhar/instalar/controles/
+   redes/slides seguem clicáveis com o aviso visível. O corpo
+   reserva espaço embaixo para a pílula não cobrir a tela. */
+.autoplay-overlay { position: fixed; left: 50%; transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 50;
+  display: flex; align-items: stretch; gap: 8px;
+  max-width: calc(100vw - 24px); pointer-events: none; }
+.autoplay-main { pointer-events: auto; cursor: pointer; font: inherit;
+  background: linear-gradient(145deg, var(--gold), var(--gold2)); color: #231a02;
+  font-size: 1.3rem; font-weight: 800; padding: 16px 28px; min-height: 60px;
+  border: 0; border-radius: 999px; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.autoplay-close { pointer-events: auto; cursor: pointer; font: inherit;
+  width: 52px; min-height: 60px; border-radius: 999px;
+  border: 1px solid var(--border); background: rgba(0,0,0,.65); color: #fff;
+  font-size: 1.6rem; line-height: 1; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+.autoplay-main:focus-visible, .autoplay-close:focus-visible {
+  outline: 3px solid #ffffff; outline-offset: 3px; }
+body.autoplay-aviso { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+body.autoplay-aviso .card { max-height: calc(100dvh - 100px); }
+/* Celular baixo com tudo ligado: compacta para caber sem rolar
+   (360x640, logo 18dvh: soma calculada ~621px de 640).
+   Sem cortar slide nem logo: a caixa do slide ganha teto em dvh
+   e a arte inteira entra com object-fit:contain (letterbox, 0%
+   de corte); a logo RESPEITA --logo-max do config, sem teto CSS
+   por cima. Tocando agora vira uma linha só (rótulo + música). */
+@media (max-height: 720px) {
+  body { padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
+  .card { padding: 6px 12px; max-height: calc(100dvh - 8px); }
+  .logo-box { padding: 4px; }
+  .logo { max-height: var(--logo-max); }
+  .info-bar { margin-top: 2px; row-gap: 0; }
+  #infoClock { font-size: min(var(--fs-hora), 20px); line-height: 1.05; }
+  #infoDate, #infoTemp { font-size: min(var(--fs-data-temp), 12px); line-height: 1.2; }
+  .slides { margin-top: 4px; }
+  .slides-viewport { max-height: 25dvh; }
+  .slides-bar { margin-top: 1px; }
+  .slides-dots button { min-height: 24px; height: 24px; }
+  .slides-pause { min-height: 24px; padding: 2px 8px; }
+  .slide-nav { width: 32px; height: 32px; }
+  .now-playing { margin-top: 4px; padding: 4px 10px; display: flex;
+    align-items: baseline; justify-content: center; gap: 8px; }
+  .now-label { flex: 0 0 auto; font-size: 10px; letter-spacing: 0.08em; }
+  .now-playing strong { flex: 0 1 auto; min-width: 0; margin-top: 0;
+    font-size: min(var(--fs-musica), 14px); line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .play { width: 48px; height: 48px; margin: 4px auto 0; }
+  .play svg { width: 28px; height: 28px; }
+  .spinner { width: 26px; height: 26px; }
+  .status { margin-top: 1px; font-size: min(var(--fs-status), 13px);
+    line-height: 1.25; min-height: 1.25em; }
+  .controls-row { margin-top: 3px; }
+  .icon-btn { width: 36px; height: 36px; }
+  .volume-row input { min-height: 28px; }
+  .sleep-row select { min-height: 32px; padding: 4px 8px; }
+  .actions { margin-top: 4px; gap: 4px; }
+  .actions .btn { min-height: 34px; padding: 3px;
+    font-size: min(var(--fs-botoes), 11px); line-height: 1.15; }
+  #whatsBtn { min-height: 30px; }
+  .social { margin-top: 4px; gap: 8px; }
+  .social a { width: 34px; height: 34px; }
+  .social svg { width: 20px; height: 20px; }
+}
+@media (max-width: 360px) { .logo { max-width: 82vw; } }
+
+/* Toque confortável, seletor sem corte e logo com cantos arredondados */
+.logo { border-radius: 16px; }
+.controls-row .volume-row, .volume-row input { min-width: 0; }
+.controls-row .sleep-row { min-width: 0; }
+@media (max-height: 720px) {
+  .play { width: 64px; height: 64px; }
+  .play svg { width: 34px; height: 34px; }
+  .actions .btn, #whatsBtn { min-height: 44px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .sleep-row select { min-height: 40px; }
+  .social a { width: 40px; height: 40px; }
+}
+@media (max-height: 600px) {
+  .play { width: 56px; height: 56px; }
+  .actions .btn, #whatsBtn { min-height: 40px; }
+  .icon-btn { width: 40px; height: 40px; }
+  .sleep-row select { min-height: 36px; }
+  .social a { width: 36px; height: 36px; }
+}
+
+/* Player da Caster.fm e página com rolagem normal (nada cortado no celular) */
+.caster { display: block; width: 100%; height: 320px; border: 0; flex: none; }
+html, body { height: auto; overflow-y: auto; }
+body { min-height: 100dvh; }
+.card { max-height: none; overflow: visible; }
