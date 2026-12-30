@@ -69,7 +69,7 @@
 //   caminho (entradas fora deste escopo) e cache de prefixo
 //   desconhecido nunca são tocados. Cache vazio é mantido: não
 //   guarda dado nenhum.
-const CACHE = "naboa-v3";
+const CACHE = "naboa-v6";
 const CACHE_PREFIX = "naboa-";
 const PREFIXOS_CONHECIDOS = ["naboa-"];
 // Sem config.js de propósito (ver acima).

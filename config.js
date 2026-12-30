@@ -210,6 +210,14 @@ window.RADIO_CONFIG = {
   // Slides de comerciais/anunciantes e avisos.
   slides: [
     {
+      imagem: "slides/zap.jpg",
+      alt: "",
+      titulo: "Clique Abaixo!",
+      texto: "",
+      link: "https://wa.me/5581998666814",
+      segundos: 6
+    },
+    {
       imagem: "slides/exemplo-anuncie.png",
       alt: "",
       titulo: "Anúncie Aqui!",
@@ -218,11 +226,35 @@ window.RADIO_CONFIG = {
       segundos: 6
     },
     {
+      imagem: "slides/cidade.png",
+      alt: "",
+      titulo: "Escada-PE",
+      texto: "",
+      link: "https://www.google.com/search?q=cidade+de+limoeiro-pe&sxsrf=AKL5yDioCrqackrMfusPQpOlPYdCOy2PtQ%3A1798494369023",
+      segundos: 6
+    },
+    {
+      imagem: "slides/cidade 2.png",
+      alt: "",
+      titulo: "Escada-PE",
+      texto: "",
+      link: "https://www.google.com/search?q=cidade+de+limoeiro-pe&sxsrf=AKL5yDioCrqackrMfusPQpOlPYdCOy2PtQ%3A1798494369023",
+      segundos: 6
+    },
+    {
       imagem: "slides/exemplo-programacao.png",
       alt: "",
       titulo: "",
       texto: "",
       link: "",
+      segundos: 6
+    },
+    {
+      imagem: "slides/ligar.jpg",
+      alt: "",
+      titulo: "Clique Abaixo!",
+      texto: "",
+      link: "tel:+5581998666814",
       segundos: 6
     }
   ]

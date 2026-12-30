@@ -2,4 +2,22 @@
 # Um programa por linha:  início-fim | nome do programa | locutor
 # Exemplo:  08:00-09:00 | Nome do programa | Nome do locutor
 # Linhas com # são ignoradas. Salve em UTF-8.
-# Sem linhas de programa = grade deste dia ainda não cadastrada.
+
+05:00-06:00 | Flash-Back | Automático
+06:00-06:10 | Lição | Automático
+07:00-07:10 | Devocional | Automático
+07:00-07:15 | A Bíblia Sagrada | Cid Moreira
+08:00-08:30 | Café com Notícias | Automático
+09:00-10:00 | Adoração Máxima | Automático
+10:00-11:00 | Harpa Cristã | Automático
+11:00-12:00 | Adoração TOP | Automático
+12:00-12:20 | Encontro com a Palavra | Automático
+13:00-14:00 | Arena Sertaneja Gospel | Automático
+14:30-14:45 | Através da Bíblia | Automático
+15:00-16:00 | Diante do Altar | Automático
+17:00-18:00 | Estação Louvor | Automático
+18:00-19:00 | Programa Mão Amiga | Pr. Rodrigues Filho e Pra. Lucia Rodrigues
+19:00-19:30 | Jornal é Notícia | Automático
+20:00-20:15 | Programa Vida Melhor | Pastor Wilson Thinonin
+20:15-21:00 | Para Adorar | Automático
+22:00-23:30 | Programa Mão Amiga | Pr. Rodrigues Filho e Pra. Lucia Rodrigues
